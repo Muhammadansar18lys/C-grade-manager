@@ -16,3 +16,9 @@ Each test types a full session into the real menu and compares the last line pri
 | TC-10 | Highest marks | Marks 100; search | A: 100 (A) | A: 100 (A) | Pass |
 | TC-11 | Just under a grade boundary | Marks 79.9; search | A: 79.9 (B) | A: 79.9 (B) | Pass |
 | TC-12 | Unknown menu option | Choice 9 | Invalid choice | Invalid choice | Pass |
+| TC-13 | Marks with extra text | 101, Ali, 85abc | Error: Marks must be a number | Same as expected | Pass |
+| TC-14 | Marks that are not a number | 101, Ali, abc | Error: Marks must be a number | Same as expected | Pass |
+| TC-15 | Blank roll number | (space), Ali, 85 | Error: Roll number cannot be empty | Same as expected | Pass |
+| TC-16 | Blank name | 101, (empty), 85 | Error: Name cannot be empty | Same as expected | Pass |
+
+TC-13 to TC-16 failed on the first version of the program. They pass since strict input validation was added.

@@ -2,6 +2,19 @@
 
 #include <exception>
 #include <iostream>
+#include <stdexcept>
+
+// Unlike std::stod alone, rejects text after the number, such as "85abc".
+static double parseMarks(const std::string& text) {
+    try {
+        std::size_t used = 0;
+        const double marks = std::stod(text, &used);
+        if (text.find_first_not_of(" \t\r", used) == std::string::npos) return marks;
+    } catch (const std::logic_error&) {
+        // Not a number, or too large to store: reported below.
+    }
+    throw std::invalid_argument("Marks must be a number");
+}
 
 void Menu::run() {
     while (true) {
@@ -29,7 +42,7 @@ std::string Menu::ask(const std::string& label) {
 void Menu::addStudent() {
     const std::string roll = ask("Roll: ");
     const std::string name = ask("Name: ");
-    const double marks = std::stod(ask("Marks: "));
+    const double marks = parseMarks(ask("Marks: "));
     book_.add(Student(roll, name, marks));
     out_ << "Student added\n";
 }

@@ -5,7 +5,7 @@ A console grade manager written in C++17. A teacher can record students, look up
 ## Features
 
 - Add a student with a roll number, name and marks
-- Reject invalid marks and repeated roll numbers
+- Reject invalid marks, blank fields and repeated roll numbers
 - Search by roll number and show the marks and letter grade
 - Calculate the class average
 
