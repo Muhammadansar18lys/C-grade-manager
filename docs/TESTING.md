@@ -22,3 +22,13 @@ Each test types a full session into the real menu and compares the last line pri
 | TC-16 | Blank name | 101, (empty), 85 | Error: Name cannot be empty | Same as expected | Pass |
 
 TC-13 to TC-16 failed on the first version of the program. They pass since strict input validation was added.
+
+## Screenshots
+
+Program output:
+
+![Program output](screenshots/program-output.png)
+
+Test run:
+
+![Test results](screenshots/test-results.png)

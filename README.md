@@ -13,6 +13,8 @@ A console grade manager written in C++17. A teacher can record students, look up
 |---|---|---|---|---|---|
 | **Grade** | A | B | C | D | F |
 
+![GradeKeeper running in the VS Code terminal](docs/screenshots/program-output.png)
+
 ## Build and run
 
 You need CMake 3.16 or newer and a C++17 compiler.
