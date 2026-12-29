@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam dpi 160
+skinparam roundcorner 8
+left to right direction
+actor Teacher
+rectangle "GradeKeeper" {
+  usecase "Add student" as Add
+  usecase "Search student" as Search
+  usecase "View class average" as Avg
+  usecase "Validate marks" as Valid
+  usecase "Check roll number\nis unique" as Unique
+  usecase "Calculate grade" as Grade
+}
+Teacher --> Add
+Teacher --> Search
+Teacher --> Avg
+Add ..> Valid : <<include>>
+Add ..> Unique : <<include>>
+Search <.. Grade : <<extend>>\n[student found]
+@enduml

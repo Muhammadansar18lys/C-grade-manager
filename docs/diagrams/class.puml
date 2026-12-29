@@ -1,0 +1,41 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam dpi 160
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+hide empty members
+class Menu {
+  - in_ : istream&
+  - out_ : ostream&
+  - book_ : GradeBook
+  + Menu(in : istream&, out : ostream&)
+  + run() : void
+  - ask(label : string) : string
+  - addStudent() : void
+  - searchStudent() : void
+  - showAverage() : void
+}
+class GradeBook {
+  - students_ : map<string, Student>
+  + add(student : Student) : void
+  + find(roll : string) : Student*
+  + average() : double
+}
+class Student {
+  + {static} kMinMarks : double = 0
+  + {static} kMaxMarks : double = 100
+  - roll_ : string
+  - name_ : string
+  - marks_ : double
+  + Student(roll : string, name : string, marks : double)
+  + roll() : string
+  + name() : string
+  + marks() : double
+  + grade() : char
+}
+Menu *--- GradeBook
+GradeBook *--- "  0..*  " Student
+Menu ...> Student : creates
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam dpi 160
+skinparam roundcorner 8
+title Add a student
+actor Teacher
+participant ":Menu" as M
+participant "student:Student" as S
+participant "book:GradeBook" as B
+Teacher -> M : choose 1 (Add)
+M -> Teacher : ask roll, name, marks
+Teacher -> M : roll, name, marks
+create S
+M -> S : Student(roll, name, marks)
+alt marks outside 0-100
+  S --> M : throw invalid_argument
+  M --> Teacher : "Error: Marks must be between 0 and 100"
+else marks valid
+  S --> M : student
+  M -> B : add(student)
+  alt roll number already stored
+    B --> M : throw invalid_argument
+    M --> Teacher : "Error: Roll number already exists"
+  else new roll number
+    B --> M : stored
+    M --> Teacher : "Student added"
+  end
+end
+@enduml
