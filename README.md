@@ -53,4 +53,9 @@ docs/            Requirements, UML diagrams, test results, Git workflow
 - [Requirements and design](docs/ANALYSIS.md)
 - [Test cases and results](docs/TESTING.md)
 - [Git workflow](docs/GIT_WORKFLOW.md)
-- [Full project report (Word)](docs/GradeKeeper_Report.docx)
+
+Word documents:
+
+- [Project report](docs/reports/1_Project_Report_16902.docx)
+- [Git and GitHub guide](docs/reports/2_GitHub_Guide_16902.docx)
+- [Complete source code](docs/reports/3_Source_Code_16902.docx)
