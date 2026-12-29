@@ -5,13 +5,15 @@ A console grade manager written in C++17. A teacher can record students, look up
 ## Features
 
 - Add a student with a roll number, name and marks
-- Reject invalid marks and repeated roll numbers
+- Reject invalid marks, blank fields and repeated roll numbers
 - Search by roll number and show the marks and letter grade
 - Calculate the class average
 
 | Marks | 80–100 | 70–79 | 60–69 | 50–59 | Below 50 |
 |---|---|---|---|---|---|
 | **Grade** | A | B | C | D | F |
+
+![GradeKeeper running in the VS Code terminal](docs/screenshots/program-output.png)
 
 ## Build and run
 

@@ -2,13 +2,14 @@
 
 #include <string>
 
-// One student's record. A Student object can never hold invalid marks.
+// One student's record. A Student object always has a roll number, a name and valid marks.
 class Student {
 public:
     static constexpr double kMinMarks = 0;
     static constexpr double kMaxMarks = 100;
 
-    // Throws std::invalid_argument if marks are outside 0-100.
+    // Throws std::invalid_argument if roll or name is blank,
+    // or if marks are outside 0-100.
     Student(std::string roll, std::string name, double marks);
 
     const std::string& roll() const { return roll_; }

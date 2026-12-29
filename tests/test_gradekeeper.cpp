@@ -50,6 +50,10 @@ std::vector<TestCase> allCases() {
         {"TC-10", "Highest marks (100) give A", {"1", "1", "A", "100", "2", "1"}, "A: 100 (A)"},
         {"TC-11", "Just under a boundary (79.9)", {"1", "1", "A", "79.9", "2", "1"}, "A: 79.9 (B)"},
         {"TC-12", "Unknown menu option", {"9"}, "Invalid choice"},
+        {"TC-13", "Marks with extra text (85abc)", {"1", "101", "Ali", "85abc"}, "Error: Marks must be a number"},
+        {"TC-14", "Marks that are not a number", {"1", "101", "Ali", "abc"}, "Error: Marks must be a number"},
+        {"TC-15", "Blank roll number", {"1", " ", "Ali", "85"}, "Error: Roll number cannot be empty"},
+        {"TC-16", "Blank name", {"1", "101", "", "85"}, "Error: Name cannot be empty"},
     };
 }
 
